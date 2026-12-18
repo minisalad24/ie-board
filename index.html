@@ -34,34 +34,42 @@ nav button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid v
 section{display:none}section.on{display:block}
 
 /* ---------- board ---------- */
-#board{padding:clamp(10px,2vw,24px)}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(10px,2vw,20px)}
-.clock{font-weight:800;font-size:clamp(64px,13vw,150px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* 画面ぴったり：文字の大きさは --fs を基準に、JS が画面に収まる最大値を探して入れる */
+#board{font-size:var(--fs,16px);overflow:hidden;display:none;flex-direction:column;padding:.7em max(.7em,env(safe-area-inset-right)) max(.7em,env(safe-area-inset-bottom)) max(.7em,env(safe-area-inset-left))}
+#board.on{display:flex}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:.75em;margin-bottom:.6em;flex:none}
+.clock{font-weight:800;font-size:5em;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock small{font-size:.32em;color:var(--sub);margin-left:.15em}
-.date{font-size:clamp(20px,3vw,34px);font-weight:700}
-.date .test{display:inline-block;margin-left:10px;font-size:15px;background:var(--r);color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,18px)}
-.col{border-radius:18px;padding:clamp(10px,1.6vw,20px);background:var(--t);border-top:12px solid var(--c);display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:10px;align-content:start;transition:box-shadow .3s}
-.cols{grid-template-rows:auto auto auto auto 1fr}
-.col.alert{box-shadow:0 0 0 5px var(--r)}
-.who{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,34px);font-weight:800;color:var(--c)}
-.who i{width:.9em;height:.9em;border-radius:6px;background:var(--c);display:inline-block}
-.lbl{font-size:clamp(13px,1.4vw,16px);color:var(--sub);font-weight:700}
-.now{font-size:clamp(18px,2.4vw,28px);font-weight:700;line-height:1.3}
-.big{background:var(--bg);border-radius:14px;padding:clamp(10px,1.4vw,16px)}
-.left.long{font-size:clamp(22px,3.2vw,40px)}
-.left{white-space:nowrap;font-size:clamp(30px,4.6vw,58px);font-weight:800;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.date{font-size:1.9em;font-weight:700;white-space:nowrap}
+.date .test{display:inline-block;margin-left:.5em;font-size:.45em;background:var(--r);color:#fff;border-radius:.4em;padding:.1em .5em;vertical-align:middle}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto minmax(0,1fr);gap:.9em}
+.col{border-radius:1.1em;padding:.9em 1em;background:var(--t);border-top:.7em solid var(--c);display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:.6em;align-content:start;overflow:hidden;min-height:0;transition:box-shadow .3s}
+.col.alert{box-shadow:0 0 0 .3em var(--r)}
+.who{display:flex;align-items:center;gap:.4em;font-size:1.9em;line-height:1.1;font-weight:800;color:var(--c)}
+.who i{width:.9em;height:.9em;border-radius:.2em;background:var(--c);display:inline-block}
+.lbl{font-size:.9em;color:var(--sub);font-weight:700;white-space:nowrap}
+.now{font-size:1.6em;font-weight:700;line-height:1.3;white-space:nowrap}
+.big{background:var(--bg);border-radius:.9em;padding:.8em .9em}
+.left{white-space:nowrap;font-size:3.4em;font-weight:800;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.left.long{font-size:2.4em}
 .col.alert .left{color:var(--r)}
-.task{font-size:clamp(20px,2.8vw,34px);font-weight:800;line-height:1.25;margin-top:6px}
-.at{font-size:clamp(14px,1.6vw,18px);color:var(--sub);font-weight:700}
-.next{font-size:clamp(15px,1.8vw,21px);font-weight:700;color:var(--sub);line-height:1.35}
-.must{display:inline-block;background:var(--r);color:#fff;border-radius:6px;font-size:.7em;padding:1px 7px;margin-left:6px;vertical-align:middle}
-.rest{list-style:none;margin:0;padding:0;border-top:1px dashed color-mix(in srgb,var(--c) 40%,transparent);padding-top:8px;font-size:clamp(13px,1.4vw,16px);color:var(--sub)}
-.rest li{display:flex;gap:8px;padding:2px 0}
+.task{font-size:2em;font-weight:800;line-height:1.25;margin-top:.3em;white-space:nowrap}
+.at{font-size:1.05em;color:var(--sub);font-weight:700;white-space:nowrap}
+.lbl .at{font-size:1em}
+.next{font-size:1.25em;font-weight:700;color:var(--sub);line-height:1.35;white-space:nowrap}
+.must{display:inline-block;background:var(--r);color:#fff;border-radius:.35em;font-size:.7em;padding:.05em .45em;margin-left:.4em;vertical-align:middle}
+.rest{list-style:none;margin:0;padding:.5em 0 0;border-top:1px dashed color-mix(in srgb,var(--c) 40%,transparent);font-size:.95em;color:var(--sub);overflow:hidden;min-height:0}
+.rest li{display:flex;gap:.5em;padding:.1em 0;white-space:nowrap}
 .rest b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;flex:none}
-.foot{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--sub);font-size:13px}
+#board.fitting .rest{display:none}
+.foot{flex:none;margin-top:.6em;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--sub);font-size:13px}
 .foot button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:700}
-@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.col{grid-row:auto;grid-template-rows:none}.rest{display:none}}
+@media(max-height:600px){.foot{display:none}nav{padding:4px 10px}nav a,nav button{min-height:36px;padding-top:0;padding-bottom:0}}
+@media(max-width:640px) and (orientation:portrait){.cols{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;align-content:start}.col{grid-row:auto;grid-template-rows:none;min-height:auto;overflow:visible}.rest{display:none}nav{padding-top:4px;padding-bottom:4px}nav a,nav button{min-height:38px;padding:0 12px}}
+@media(min-width:641px) and (orientation:portrait){.cols{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+ .col{grid-row:auto;grid-template-rows:auto auto auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:1em}
+ .col>.who{grid-column:1;grid-row:1}.col>:nth-child(2){grid-column:1;grid-row:2}.col>.big{grid-column:2;grid-row:1/4;align-self:start}.col>:nth-child(4){grid-column:1;grid-row:3}.col>.rest{grid-column:1/-1;grid-row:4}}
+nav{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 
 /* ---------- map ---------- */
 #edit{padding:16px clamp(12px,3vw,32px);max-width:1400px;margin:0 auto}
@@ -246,7 +254,7 @@ function drawBoard(){
     const dleft=diff==null?'':left(Math.max(diff,0));
     const alert=diff!=null&&diff<=5&&!add;
     const must=nx.some(x=>x.r);
-    const names=a=>a.map(x=>icon(x)+esc(x.x)+(x.r?'<span class="must">必ず</span>':'')).join('・');
+    const names=a=>a.map(x=>icon(x)+esc(x.x).replace(/\n/g,'<br>')+(x.r?'<span class="must">必ず</span>':'')).join('・');
     return `<div class="col${alert||(must&&diff<15&&!add)?' alert':''}" style="--c:${P.c};--t:${P.t}">
       <div class="who"><i></i>${P.k}</div>
       <div><div class="lbl">いま${cur.length?` <span class="at">${esc(cur[0].t)}〜</span>`:''}</div><div class="now">${cur.length?names(cur):'—'}</div></div>
@@ -354,9 +362,25 @@ function route(){
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
 }
-addEventListener('hashchange',route);
-route();drawBoard();drawMap();drawEdit();
-let lm=-1;setInterval(()=>{drawBoard();const m=now().m;if(m!==lm){lm=m;drawMap()}},1000);
+
+// ---------- 画面ぴったり ----------
+let fitKey='';
+function fitBoard(force){const B=$('board');if(!B.classList.contains('on'))return;
+  const H=innerHeight-document.querySelector('nav').offsetHeight;B.style.height=H+'px';
+  const key=H+'|'+innerWidth+'|'+$('cols').textContent.replace(/\d/g,'0')+$('date').textContent;
+  if(!force&&key===fitKey)return;fitKey=key;
+  const C=$('cols');
+  const over=()=>{if(B.scrollHeight>B.clientHeight+1||C.scrollHeight>C.clientHeight+1)return true;
+    for(const el of B.querySelectorAll('.col'))if(el.scrollHeight>el.clientHeight+1)return true;
+    for(const el of B.querySelectorAll('.top,.who,.lbl,.now,.left,.task,.at,.next'))if(el.scrollWidth>el.clientWidth+1)return true;return false};
+  B.classList.add('fitting');let lo=6,hi=48;
+  for(let i=0;i<11;i++){const mid=(lo+hi)/2;B.style.setProperty('--fs',mid+'px');if(over())hi=mid;else lo=mid}
+  B.style.setProperty('--fs',Math.floor(lo*10)/10+'px');B.classList.remove('fitting')}
+addEventListener('resize',()=>fitBoard(1));addEventListener('orientationchange',()=>setTimeout(()=>fitBoard(1),300));
+if(document.fonts)document.fonts.ready.then(()=>fitBoard(1));
+addEventListener('hashchange',()=>{route();fitBoard(1)});
+route();drawBoard();drawMap();drawEdit();fitBoard(1);
+let lm=-1;setInterval(()=>{drawBoard();fitBoard();const m=now().m;if(m!==lm){lm=m;drawMap()}},1000);
 $('impf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('io').value=t;$('imp').click()})});
 (function(){const b=document.createElement('div');b.id='emptymsg';b.className='note';b.style.cssText='margin:12px;padding:12px 14px;border:2px solid var(--r);border-radius:12px';
 b.innerHTML='予定がまだ入っていません。「予定を編集」の下にある「データの書き出し・読み込み」で、予定のデータ(JSON)を読み込んでください。';
